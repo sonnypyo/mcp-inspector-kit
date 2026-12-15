@@ -81,6 +81,7 @@ Save as `suite.json` and pair with this `responses.json` for `replay`.
 ```
 
 - Each case needs a distinct public `id`, a `tool` name, an `arguments` object, an explicit `isError` expectation and a `checks` array. A valid tool result with omitted `isError` means success. An expected rejection requires a real tool error result.
+- On the development branch, replay checks the required fields of text, image, audio, resource and resource link blocks. It checks Base64 encoding without interpreting media. The CLI accepts UTF-8 JSON with or without a BOM and rejects malformed UTF-8.
 - Use a [JSON Pointer](https://www.rfc-editor.org/rfc/rfc6901) and one operator per check. The empty pointer means the whole result. Escape `~` as `~0` and `/` as `~1`. No expressions execute.
 - `equals` uses structural JSON equality. `type` accepts string, number, integer, boolean, array, object or null. `contains` matches a nonempty case-sensitive substring. `length` counts array entries or Unicode code points. `absent: true` distinguishes a missing field from null.
 - A replay expects an MCP result object with a `content` array, not a JSON-RPC envelope. Replay checks basic shape and your assertions. The live client also applies its SDK protocol checks. Use purpose-built conformance tooling for full specification coverage.

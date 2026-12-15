@@ -88,6 +88,26 @@ const invoke = (args) =>
     ),
   );
 
+test('replay reads UTF-8 BOM files and rejects invalid bytes instead of replacing them', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'kit-encoding-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const suite = join(dir, 'suite.json');
+  const result = join(dir, 'result.json');
+  await writeFile(suite, '\uFEFF' + JSON.stringify({ version: 1, cases: [reject] }));
+  const reply = JSON.stringify({
+    reject: { content: [{ type: 'text', text: 'private' }], isError: true },
+  });
+  await writeFile(result, '\uFEFF' + reply);
+  assert.equal((await invoke(['replay', suite, result])).code, 0);
+  const bytes = Buffer.from(reply);
+  bytes[bytes.indexOf('private')] = 0xff;
+  await writeFile(result, bytes);
+  const failed = await invoke(['replay', suite, result]);
+  assert.equal(failed.code, 2);
+  assert.equal(failed.stdout, '');
+  assert.doesNotMatch(failed.stderr, /private|kit-encoding/);
+});
+
 test('CLI separates flags, child arguments and the three exit codes without emitting payloads', async (t) => {
   const dir = await mkdtemp(join(tmpdir(), 'kit-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));

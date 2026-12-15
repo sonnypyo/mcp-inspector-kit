@@ -68,7 +68,13 @@ try {
     assert.equal(await page.isDisabled('#report'), true);
     await page.click('#run');
     assert.match(await page.innerText('.problem'), /responses.json/);
-    await page.fill('#code', JSON.stringify(original));
+    const invalid = structuredClone(original);
+    invalid.duplicate.content = [{ type: 'image' }];
+    await page.fill('#code', JSON.stringify(invalid));
+    await page.click('#run');
+    assert.match(await page.innerText('#results'), /invalid-response/);
+    assert.equal((await downloadJSON('#report')).counts.error, 1);
+    await page.fill('#code', '\uFEFF' + JSON.stringify(original));
     await page.click('[data-file=suite]');
     assert.equal((await downloadJSON('#save')).cases.length, 3);
     await page.focus('#code');

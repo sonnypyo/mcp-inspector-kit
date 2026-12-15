@@ -20,7 +20,8 @@ async function read(file, limit, kind) {
     handle = await open(file, 'r');
     const stat = await handle.stat();
     if (!stat.isFile() || stat.size > limit) throw new Error();
-    return JSON.parse(await handle.readFile('utf8'));
+    const bytes = await handle.readFile();
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
   } catch {
     throw new RunError('Expected a readable ' + kind + ' JSON file up to ' + limit / 1024 + ' KiB.');
   } finally {

@@ -47,7 +47,7 @@ function read(file, limit) {
   if (new Blob([files[file]]).size > limit)
     throw new SuiteError(file + '.json exceeds the size limit of ' + limit / 1024 + ' KiB.');
   try {
-    return JSON.parse(files[file]);
+    return JSON.parse(files[file].replace(/^\uFEFF/, ''));
   } catch {
     throw new SuiteError(
       'Check the JSON in ' + file + '.json. Use double quotes and remove trailing commas.',

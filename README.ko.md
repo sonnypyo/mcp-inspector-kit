@@ -40,4 +40,6 @@ npm install --ignore-scripts --save-exact @modelcontextprotocol/server-everythin
 
 `expect.isError`에 예상 오류 여부를 적고 `checks`에 JSON Pointer와 비교 조건을 넣습니다. `equals`는 값, `type`은 자료형, `length`는 길이, `contains`는 문자열 포함 여부, `absent`는 필드 부재를 비교합니다. 종료 코드는 모두 통과하면 0, 응답 불일치면 1, 잘못된 입력이나 연결 실패 등은 2입니다. 시간 초과는 예상한 도구 오류로 인정되지 않습니다.
 
+개발 브랜치에서는 텍스트, 이미지, 오디오, 리소스, 리소스 링크의 필수 필드와 바이너리 데이터의 Base64 인코딩을 검사합니다. CLI는 BOM이 붙은 UTF-8 JSON을 읽고 잘못된 UTF-8은 오류로 처리합니다.
+
 공식 MCP Inspector와 별개로 운영되는 MIT 라이선스 프로젝트입니다. 외부 서버를 상대로 실행한 예제는 자체 호환성 검증입니다.

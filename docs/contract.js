@@ -145,17 +145,46 @@ function matches(result, check, op) {
   return type === check.type;
 }
 
+function base64(value) {
+  if (typeof value !== 'string') return false;
+  try {
+    atob(value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// Check the required fields of the MCP content union without loading an SDK in the browser.
+function validBlock(block) {
+  if (!record(block)) return false;
+  switch (block.type) {
+    case 'text':
+      return typeof block.text === 'string';
+    case 'image':
+    case 'audio':
+      return typeof block.mimeType === 'string' && base64(block.data);
+    case 'resource_link':
+      return typeof block.uri === 'string' && typeof block.name === 'string';
+    case 'resource': {
+      const { resource } = block;
+      return (
+        record(resource) &&
+        typeof resource.uri === 'string' &&
+        (typeof resource.text === 'string' || base64(resource.blob))
+      );
+    }
+    default:
+      return false;
+  }
+}
+
 // Keep values, paths, arguments and transport messages out of the report.
 function evaluate(test, result) {
   const valid =
     record(result) &&
     Array.isArray(result.content) &&
-    result.content.every(
-      (block) =>
-        record(block) &&
-        typeof block.type === 'string' &&
-        (block.type !== 'text' || typeof block.text === 'string'),
-    ) &&
+    result.content.every(validBlock) &&
     (!Object.hasOwn(result, 'structuredContent') || record(result.structuredContent)) &&
     (!Object.hasOwn(result, 'isError') || typeof result.isError === 'boolean');
   if (!valid) return { id: test.id, status: 'error', reason: 'invalid-response', checks: [] };

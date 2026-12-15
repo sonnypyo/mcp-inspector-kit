@@ -78,6 +78,39 @@ test('a missing or malformed result cannot satisfy expected failures', () => {
   assert.equal(replay(suite, {}).counts.error, 3);
   assert.throws(() => replay(suite, { extra: sample }), SuiteError);
 });
+test('malformed media and resource blocks cannot pass an expected tool error', () => {
+  const plan = { version: 1, cases: [one([], true)] };
+  for (const block of [
+    { type: 'image' },
+    { type: 'audio', mimeType: 'audio/wav', data: 'not-base64!' },
+    { type: 'image', data: 'YQ==' },
+    { type: 'resource_link', uri: 'test://item' },
+    { type: 'resource', resource: { uri: 'test://item' } },
+    { type: 'resource', resource: { text: 'missing URI' } },
+    { type: 'resource', resource: { uri: 'test://item', blob: '!' } },
+    { type: 'other' },
+  ]) {
+    const report = replay(plan, {
+      test: { content: [{ type: 'text', text: 'ok' }, block], isError: true },
+    });
+    assert.equal(report.ok, false);
+    assert.equal(report.cases[0].reason, 'invalid-response');
+    assert.deepEqual(report.cases[0].checks, []);
+  }
+});
+test('replay accepts each supported content shape without including payloads in reports', () => {
+  const content = [
+    { type: 'text', text: 'private' },
+    { type: 'image', data: 'YQ==', mimeType: 'image/png' },
+    { type: 'audio', data: 'YQ==', mimeType: 'audio/wav' },
+    { type: 'resource_link', uri: 'test://private', name: 'item' },
+    { type: 'resource', resource: { uri: 'test://private', text: '' } },
+    { type: 'resource', resource: { uri: 'test://private', blob: 'YQ==' } },
+  ];
+  const item = evaluateCase(one([{ path: '/content', length: 6 }]), { content });
+  assert.equal(item.status, 'pass');
+  assert.doesNotMatch(JSON.stringify(item), /private|YQ==/);
+});
 test('unknown fields and ambiguous assertions fail before execution', () => {
   const plan = (item) => ({ version: 1, cases: [item] });
   for (const testCase of [
