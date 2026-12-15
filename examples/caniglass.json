@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "catalog",
+      "tool": "list_catalog",
+      "arguments": {},
+      "expect": {
+        "isError": false,
+        "checks": [
+          {
+            "path": "/structuredContent/devices",
+            "length": 20
+          },
+          {
+            "path": "/structuredContent/devices/0/id",
+            "type": "string"
+          },
+          {
+            "path": "/content/0/type",
+            "equals": "text"
+          }
+        ]
+      }
+    },
+    {
+      "id": "display-and-mic",
+      "tool": "recommend_devices",
+      "arguments": {
+        "requirements": [
+          "display_draw",
+          "microphone"
+        ]
+      },
+      "expect": {
+        "isError": false,
+        "checks": [
+          {
+            "path": "/structuredContent/exact",
+            "equals": 3
+          },
+          {
+            "path": "/structuredContent/matches",
+            "length": 3
+          },
+          {
+            "path": "/structuredContent/matches/0/verdict",
+            "equals": "yes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "duplicate",
+      "tool": "compare_devices",
+      "arguments": {
+        "requirements": [
+          "input",
+          "input"
+        ]
+      },
+      "expect": {
+        "isError": true,
+        "checks": [
+          {
+            "path": "/content/0/text",
+            "contains": "Duplicate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zero-limit",
+      "tool": "recommend_devices",
+      "arguments": {
+        "requirements": [
+          "microphone"
+        ],
+        "limit": 0
+      },
+      "expect": {
+        "isError": true,
+        "checks": [
+          {
+            "path": "/content/0/type",
+            "equals": "text"
+          }
+        ]
+      }
+    }
+  ]
+}

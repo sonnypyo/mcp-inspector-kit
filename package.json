@@ -1,0 +1,54 @@
+{
+  "name": "mcp-inspector-kit",
+  "version": "0.1.0",
+  "description": "Test MCP tool responses and expected errors with portable JSON cases, a stdio runner and an offline browser playground.",
+  "license": "MIT",
+  "type": "module",
+  "repository": "github:sonnypyo/mcp-inspector-kit",
+  "homepage": "https://sonnypyo.github.io/mcp-inspector-kit/",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "testing",
+    "contract-testing",
+    "json-rpc",
+    "cli",
+    "developer-tools",
+    "nodejs",
+    "regression-testing"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./browser": "./docs/contract.js"
+  },
+  "bin": {
+    "mcp-inspector-kit": "cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:browser": "node checks/playground.mjs",
+    "demo": "node cli.js demo"
+  },
+  "files": [
+    "cli.js",
+    "index.js",
+    "lib",
+    "examples",
+    "docs/contract.js",
+    "docs/example.js",
+    "README.ko.md",
+    "CONTRIBUTING.md"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

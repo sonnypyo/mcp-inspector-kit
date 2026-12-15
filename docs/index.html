@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta
+      name="description"
+      content="Replay MCP responses against editable JSON contracts. Try a missing field or unexpected success without starting a server."
+    />
+    <title>MCP Inspector Kit · Response playground</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="brand"><img src="mark.svg" width="34" height="34" alt="" />MCP Inspector Kit</div>
+        <nav>
+          <a href="https://github.com/sonnypyo/mcp-inspector-kit#run-a-server">CLI guide</a
+          ><a href="https://github.com/sonnypyo/mcp-inspector-kit">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>Response playground</h1>
+          <p>Run JSON checks on recorded MCP tool results. No server or upload.</p>
+        </div>
+        <div class="local"><span></span>Local replay</div>
+      </div>
+      <div class="toolbar">
+        <div class="scenarios" role="group" aria-label="Load synthetic examples">
+          <button data-mode="ok" aria-pressed="true">Passing suite</button>
+          <button data-mode="missing" aria-pressed="false">Missing field</button>
+          <button data-mode="error" aria-pressed="false">Wrong status</button>
+        </div>
+        <button id="run" class="primary">
+          <svg viewBox="0 0 18 18" width="17" height="17" aria-hidden="true">
+            <path d="M4 2L16 9L4 16Z" /></svg
+          >Run checks<kbd>⌘ ↵</kbd>
+        </button>
+      </div>
+      <div class="grid">
+        <section class="editor" aria-label="JSON editor">
+          <div class="bar">
+            <div class="tabs">
+              <button data-file="responses" aria-pressed="true">responses.json</button>
+              <button data-file="suite" aria-pressed="false">suite.json</button>
+            </div>
+            <button id="save" class="link" title="Download the open file">Save</button>
+          </div>
+          <div class="source">
+            <pre id="lines" aria-hidden="true"></pre>
+            <label class="sr" for="code">Edit JSON</label>
+            <textarea
+              id="code"
+              spellcheck="false"
+              wrap="off"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              aria-describedby="hint"
+            ></textarea>
+          </div>
+          <div class="hint" id="hint">Edit the responses or the suite, then run the checks.</div>
+        </section>
+        <section class="results" aria-label="Results">
+          <div class="bar">
+            <h2>Test results</h2>
+            <button id="report" class="link" disabled>Export report ↓</button>
+          </div>
+          <div class="verdict" aria-live="polite">
+            <strong id="score">Loading…</strong><span id="count"></span>
+          </div>
+          <div id="results"></div>
+          <noscript>Enable JavaScript to run the examples.</noscript>
+        </section>
+      </div>
+      <footer>
+        <span>Synthetic data · Switching examples resets both files.</span
+        ><a href="https://github.com/sonnypyo/mcp-inspector-kit/blob/main/README.ko.md"
+          >한국어 안내 ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

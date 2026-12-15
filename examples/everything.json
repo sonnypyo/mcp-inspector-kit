@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "echo",
+      "tool": "echo",
+      "arguments": {
+        "message": "hello from CI"
+      },
+      "expect": {
+        "isError": false,
+        "checks": [
+          {
+            "path": "/content/0/type",
+            "equals": "text"
+          },
+          {
+            "path": "/content/0/text",
+            "equals": "Echo: hello from CI"
+          }
+        ]
+      }
+    },
+    {
+      "id": "decimal-sum",
+      "tool": "get-sum",
+      "arguments": {
+        "a": 1.5,
+        "b": -2
+      },
+      "expect": {
+        "isError": false,
+        "checks": [
+          {
+            "path": "/content/0/text",
+            "contains": "-0.5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "missing-number",
+      "tool": "get-sum",
+      "arguments": {
+        "a": 3
+      },
+      "expect": {
+        "isError": true,
+        "checks": [
+          {
+            "path": "/content/0/type",
+            "equals": "text"
+          }
+        ]
+      }
+    }
+  ]
+}
