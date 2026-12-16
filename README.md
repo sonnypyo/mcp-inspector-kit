@@ -13,11 +13,11 @@ In the playground, select **Wrong status**. The duplicate-input case fails becau
 Use Node.js 22+ and npm in a clean directory. The public release needs no GitHub login or registry account.
 
 ```sh
-base=https://github.com/sonnypyo/mcp-inspector-kit/releases/download/v0.1.0
-curl -fsSLO "$base/mcp-inspector-kit-0.1.0.tgz"
+base=https://github.com/sonnypyo/mcp-inspector-kit/releases/download/v0.1.1
+curl -fsSLO "$base/mcp-inspector-kit-0.1.1.tgz"
 curl -fsSLO "$base/SHA256SUMS"
 shasum -a 256 -c SHA256SUMS
-npm install --ignore-scripts ./mcp-inspector-kit-0.1.0.tgz
+npm install --ignore-scripts ./mcp-inspector-kit-0.1.1.tgz
 kit=./node_modules/.bin/mcp-inspector-kit
 "$kit" demo
 "$kit" replay suite.json responses.json --format markdown

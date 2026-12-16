@@ -2,7 +2,7 @@
 
 도구 목록이나 응답 형식이 그대로여도 잘못된 값을 돌려줄 수 있습니다. 기대하는 값과 오류 여부를 JSON으로 적고 브라우저, CLI, CI에서 같은 조건으로 확인합니다.
 
-[데모](https://sonnypyo.github.io/mcp-inspector-kit/) · [설치 파일](https://github.com/sonnypyo/mcp-inspector-kit/releases/tag/v0.1.0) · [전체 사양](README.md#write-a-case) · [기여 안내](CONTRIBUTING.md)
+[데모](https://sonnypyo.github.io/mcp-inspector-kit/) · [설치 파일](https://github.com/sonnypyo/mcp-inspector-kit/releases/tag/v0.1.1) · [전체 사양](README.md#write-a-case) · [기여 안내](CONTRIBUTING.md)
 
 ## 1분 체험
 
@@ -17,11 +17,11 @@
 Node.js 22 이상과 npm을 준비합니다. 빈 폴더에서 실행합니다. 마지막 명령은 앞서 저장한 두 파일이 필요합니다.
 
 ```sh
-base=https://github.com/sonnypyo/mcp-inspector-kit/releases/download/v0.1.0
-curl -fsSLO "$base/mcp-inspector-kit-0.1.0.tgz"
+base=https://github.com/sonnypyo/mcp-inspector-kit/releases/download/v0.1.1
+curl -fsSLO "$base/mcp-inspector-kit-0.1.1.tgz"
 curl -fsSLO "$base/SHA256SUMS"
 shasum -a 256 -c SHA256SUMS
-npm install --ignore-scripts ./mcp-inspector-kit-0.1.0.tgz
+npm install --ignore-scripts ./mcp-inspector-kit-0.1.1.tgz
 kit=./node_modules/.bin/mcp-inspector-kit
 "$kit" demo
 "$kit" replay suite.json responses.json --format markdown

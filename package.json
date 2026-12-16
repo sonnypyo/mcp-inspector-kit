@@ -1,6 +1,6 @@
 {
   "name": "mcp-inspector-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Test MCP tool responses and expected errors with portable JSON cases, a stdio runner and an offline browser playground.",
   "license": "MIT",
   "type": "module",
